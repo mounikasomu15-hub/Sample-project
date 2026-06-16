@@ -1,0 +1,1579 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aetheris AI | Next-Gen Autonomous Cognitive OS for Enterprise</title>
+  <meta name="description" content="Orchestrate multi-modal AI agents, run predictive models at scale, and automate complex cognitive workflows with microsecond latency. Built on a sandboxed Rust-based neural operating system.">
+  
+  <!-- Favicon placeholder -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220%22 width=%22100%22 height=%22100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%23030712%22/><circle cx=%2250%22 cy=%2250%22 r=%2225%22 fill=%22none%22 stroke=%22url(%23g)%22 stroke-width=%228%22/><defs><linearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22><stop offset=%220%25%22 stop-color=%22%2306b6d4%22/><stop offset=%2250%25%22 stop-color=%22%236366f1%22/><stop offset=%22100%25%22 stop-color=%22%23d946ef%22/></linearGradient></defs></svg>">
+
+  <!-- Google Fonts: Plus Jakarta Sans for headings, Inter for body -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Tailwind Customization -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            slate: {
+              950: '#030712',
+            },
+            zinc: {
+              950: '#09090b',
+            },
+            brandCyan: '#06b6d4',
+            brandIndigo: '#6366f1',
+            brandViolet: '#a855f7',
+            brandFuchsia: '#d946ef',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            heading: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          animation: {
+            'marquee': 'marquee 40s linear infinite',
+            'pulse-slow': 'pulse 12s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'float-slow': 'float-y 8s ease-in-out infinite',
+            'float-delayed': 'float-y 10s ease-in-out infinite 2s',
+            'glow-pulse': 'glow 4s ease-in-out infinite',
+            'spin-slow': 'spin 30s linear infinite',
+          },
+          keyframes: {
+            marquee: {
+              '0%': { transform: 'translateX(0%)' },
+              '100%': { transform: 'translateX(-50%)' },
+            },
+            'float-y': {
+              '0%, 100%': { transform: 'translateY(0px) scale(1)' },
+              '50%': { transform: 'translateY(-20px) scale(1.03)' },
+            },
+            glow: {
+              '0%, 100%': { opacity: '0.4', filter: 'blur(100px)' },
+              '50%': { opacity: '0.7', filter: 'blur(130px)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom CSS Overrides -->
+  <style type="text/css">
+    body {
+      background-color: #030712;
+      color: #f3f4f6;
+    }
+    
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #030712;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1f2937;
+      border-radius: 9999px;
+      border: 2px solid #030712;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #374151;
+    }
+
+    /* Glassmorphism Classes */
+    .glass-nav {
+      background: rgba(3, 7, 18, 0.5);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.02);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .glass-card-hover:hover {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: rgba(99, 102, 241, 0.25);
+    }
+    
+    /* Text Gradient */
+    .text-gradient {
+      background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 50%, #64748b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .text-gradient-purple {
+      background: linear-gradient(135deg, #38bdf8 0%, #6366f1 50%, #d946ef 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .glow-hover {
+      transition: all 0.3s ease;
+    }
+    .glow-hover:hover {
+      box-shadow: 0 0 25px rgba(99, 102, 241, 0.45);
+      border-color: rgba(168, 85, 247, 0.4);
+    }
+    
+    /* Hide scrollbar utility */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    
+    /* Dynamic active graph animation path */
+    .dash-array-anim {
+      stroke-dasharray: 1000;
+      stroke-dashoffset: 1000;
+      animation: draw 8s linear infinite;
+    }
+    @keyframes draw {
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased overflow-x-hidden">
+
+  <!-- ==================== BACKGROUND GLOW BLOBS ==================== -->
+  <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+    <div class="absolute -top-[15%] -left-[10%] w-[60vw] h-[60vw] max-w-[800px] max-h-[800px] rounded-full bg-brandIndigo/10 blur-[120px] animate-pulse-slow"></div>
+    <div class="absolute top-[35%] -right-[15%] w-[50vw] h-[50vw] max-w-[700px] max-h-[700px] rounded-full bg-brandFuchsia/10 blur-[130px] animate-float-slow"></div>
+    <div class="absolute -bottom-[10%] left-[10%] w-[55vw] h-[55vw] max-w-[750px] max-h-[750px] rounded-full bg-brandCyan/10 blur-[120px] animate-float-delayed"></div>
+  </div>
+
+  <!-- ==================== FLOATING NAVIGATION ==================== -->
+  <div class="w-full fixed top-5 left-0 z-50 px-4">
+    <nav class="mx-auto max-w-6xl glass-nav rounded-full px-6 py-3 flex items-center justify-between shadow-2xl transition-all duration-300">
+      <!-- Logo -->
+      <a href="#" class="flex items-center space-x-3 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brandCyan via-brandIndigo to-brandFuchsia flex items-center justify-center p-[2px] transition-transform duration-500 group-hover:rotate-12">
+          <div class="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center">
+            <!-- Quantum / Atom SVG Logo -->
+            <svg class="w-5 h-5 text-brandCyan group-hover:text-white transition-colors duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="4" class="fill-brandIndigo/20"></circle>
+              <ellipse cx="12" cy="12" rx="10" ry="3" transform="rotate(45 12 12)"></ellipse>
+              <ellipse cx="12" cy="12" rx="10" ry="3" transform="rotate(-45 12 12)"></ellipse>
+            </svg>
+          </div>
+        </div>
+        <span class="font-heading font-extrabold text-xl tracking-tight bg-gradient-to-r from-white via-slate-100 to-slate-300 bg-clip-text text-transparent">Aetheris</span>
+      </a>
+
+      <!-- Desktop Links -->
+      <div class="hidden md:flex items-center space-x-8">
+        <a href="#features" class="text-sm font-medium text-slate-400 hover:text-brandCyan transition-colors duration-200">Features</a>
+        <a href="#sandbox" class="text-sm font-medium text-slate-400 hover:text-brandCyan transition-colors duration-200">Interactive Sandbox</a>
+        <a href="#bento" class="text-sm font-medium text-slate-400 hover:text-brandCyan transition-colors duration-200">Capabilities</a>
+        <a href="#pricing" class="text-sm font-medium text-slate-400 hover:text-brandCyan transition-colors duration-200">Specs</a>
+        <a href="#docs" class="text-sm font-medium text-slate-400 hover:text-brandCyan transition-colors duration-200">Documentation</a>
+      </div>
+
+      <!-- Action Button -->
+      <div class="flex items-center space-x-3">
+        <a href="#sandbox" class="hidden sm:inline-flex items-center justify-center px-5 py-2 rounded-full text-xs font-semibold glass-card border-white/10 hover:bg-white/10 transition-colors duration-200 text-slate-300">
+          Sign In
+        </a>
+        <a href="#sandbox" class="glow-hover px-6 py-2.5 rounded-full text-xs font-semibold bg-gradient-to-r from-brandIndigo to-brandViolet hover:from-brandCyan hover:to-brandIndigo text-white shadow-[0_4px_20px_rgba(99,102,241,0.3)] hover:scale-[1.03] transform duration-200">
+          Get Started
+        </a>
+        <!-- Mobile Menu Trigger -->
+        <button id="mobile-menu-btn" class="md:hidden w-10 h-10 flex items-center justify-center text-slate-400 hover:text-white focus:outline-none">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Mobile Dropdown Menu -->
+  <div id="mobile-menu" class="hidden fixed inset-0 z-40 bg-slate-950/95 backdrop-blur-2xl flex flex-col justify-center items-center space-y-8 text-center transition-all duration-300">
+    <button id="mobile-close-btn" class="absolute top-8 right-8 text-slate-400 hover:text-white">
+      <i data-lucide="x" class="w-8 h-8"></i>
+    </button>
+    <a href="#features" class="mobile-link text-2xl font-semibold text-slate-300 hover:text-brandCyan transition-colors">Features</a>
+    <a href="#sandbox" class="mobile-link text-2xl font-semibold text-slate-300 hover:text-brandCyan transition-colors">Interactive Sandbox</a>
+    <a href="#bento" class="mobile-link text-2xl font-semibold text-slate-300 hover:text-brandCyan transition-colors">Capabilities</a>
+    <a href="#pricing" class="mobile-link text-2xl font-semibold text-slate-300 hover:text-brandCyan transition-colors">Specs</a>
+    <a href="#docs" class="mobile-link text-2xl font-semibold text-slate-300 hover:text-brandCyan transition-colors">Docs</a>
+    <div class="pt-8 flex flex-col space-y-4 w-64">
+      <a href="#sandbox" class="mobile-link px-6 py-3 rounded-full text-sm font-semibold glass-card text-center text-slate-300">Sign In</a>
+      <a href="#sandbox" class="mobile-link px-6 py-3 rounded-full text-sm font-semibold bg-gradient-to-r from-brandIndigo to-brandViolet text-white text-center shadow-lg">Get Started</a>
+    </div>
+  </div>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section class="relative pt-36 pb-24 md:pt-48 md:pb-36 px-4 z-10">
+    <div class="max-w-6xl mx-auto text-center flex flex-col items-center">
+      
+      <!-- Top Badge -->
+      <div class="inline-flex items-center space-x-2 px-4 py-2 rounded-full glass-card border-brandCyan/20 mb-8 animate-float-slow bg-brandCyan/5">
+        <span class="w-2 h-2 rounded-full bg-brandCyan animate-ping"></span>
+        <span class="text-xs font-semibold uppercase tracking-widest text-brandCyan">Aetheris OS v4.1 Active</span>
+      </div>
+
+      <!-- Main Headline -->
+      <h1 class="font-heading font-extrabold text-4xl sm:text-6xl md:text-7xl leading-[1.1] text-gradient tracking-tight max-w-5xl mb-6">
+        Architecting the Future of <br>
+        <span class="text-gradient-purple">Autonomous AI Systems</span>
+      </h1>
+
+      <!-- Subheadline -->
+      <p class="text-base sm:text-xl text-slate-400 max-w-3xl font-light leading-relaxed mb-10">
+        Aetheris is the world's first unified agentic operating system. Orchestrate multi-modal AI agents, run real-time predictive workloads, and execute complex cognitive reasoning tasks with microsecond latency.
+      </p>
+
+      <!-- CTA Buttons -->
+      <div class="flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-6 mb-20 w-full sm:w-auto">
+        <a href="#sandbox" class="glow-hover w-full sm:w-auto px-8 py-4 rounded-full text-sm font-bold bg-gradient-to-r from-brandIndigo via-brandViolet to-brandFuchsia text-white text-center shadow-[0_8px_30px_rgba(99,102,241,0.4)] transition-transform duration-300 hover:scale-[1.05]">
+          Deploy Cognitive Agent
+        </a>
+        <a href="#features" class="w-full sm:w-auto px-8 py-4 rounded-full text-sm font-bold glass-card border-white/10 hover:border-white/20 text-slate-300 hover:text-white text-center flex items-center justify-center space-x-2 transition-all">
+          <span>Explore Architecture</span>
+          <i data-lucide="arrow-down" class="w-4 h-4"></i>
+        </a>
+      </div>
+
+      <!-- Interactive Dashboard Mockup Wrapper -->
+      <div class="w-full max-w-5xl glass-card rounded-2xl overflow-hidden shadow-[0_0_80px_-15px_rgba(99,102,241,0.25)] border border-white/10 relative group bg-slate-900/40">
+        
+        <!-- Window Chrome Topbar -->
+        <div class="w-full bg-slate-950/80 border-b border-white/10 px-4 py-3 flex items-center justify-between">
+          <div class="flex items-center space-x-2">
+            <div class="w-3 h-3 rounded-full bg-red-500/80"></div>
+            <div class="w-3 h-3 rounded-full bg-yellow-500/80"></div>
+            <div class="w-3 h-3 rounded-full bg-green-500/80"></div>
+            <span class="text-xs text-slate-500 font-mono ml-4 select-none">aetheris-dashboard-v4.1.sys</span>
+          </div>
+          <!-- Tabs selection -->
+          <div class="flex space-x-1">
+            <button id="hero-tab-code" onclick="switchHeroTab('code')" class="px-3 py-1 rounded-md text-[11px] font-mono font-medium transition-colors bg-white/5 text-white border border-white/10">agent_orchestration.py</button>
+            <button id="hero-tab-metrics" onclick="switchHeroTab('metrics')" class="px-3 py-1 rounded-md text-[11px] font-mono font-medium transition-colors hover:bg-white/5 text-slate-400">network_flow.sys</button>
+          </div>
+        </div>
+
+        <!-- Panel Grid Layout -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 min-h-[480px]">
+          
+          <!-- Column 1: Workspace Visualizer / Live Terminal (LHS - 7 Cols) -->
+          <div class="lg:col-span-7 border-r border-white/10 p-6 flex flex-col justify-between font-mono text-left bg-slate-950/30 text-xs overflow-hidden relative">
+            
+            <!-- Code Editor View (Default) -->
+            <div id="hero-view-code" class="space-y-4">
+              <div class="flex justify-between items-center text-slate-500 border-b border-white/5 pb-2">
+                <span>// Neural Agent Compilation</span>
+                <span class="text-brandCyan">Ready</span>
+              </div>
+              <pre class="text-slate-300 leading-relaxed overflow-x-auto text-[11px] sm:text-xs">
+<span class="text-brandFuchsia">import</span> aetheris <span class="text-brandFuchsia">as</span> ae
+
+<span class="text-slate-500"># 1. Initialize a unified cognitive context</span>
+runtime = ae.NeuralRuntime(env=<span class="text-brandCyan">"production"</span>)
+
+<span class="text-slate-500"># 2. Deploy multi-agent logical hierarchy</span>
+orchestrator = runtime.deploy_agent(
+    name=<span class="text-brandCyan">"CoreOrchestrationAgent"</span>,
+    capabilities=[<span class="text-brandViolet">"reasoning"</span>, <span class="text-brandViolet">"dynamic_routing"</span>],
+    autonomy_level=<span class="text-brandCyan">1.0</span>
+)
+
+<span class="text-slate-500"># 3. Establish task pipelines with sub-agents</span>
+orchestrator.delegate_to(
+    agent_id=<span class="text-brandCyan">"AnalyticSynthesisNode"</span>,
+    objective=<span class="text-brandCyan">"Aggregate cross-shard database metrics"</span>
+)
+
+<span class="text-slate-500"># 4. Stream response through TLS cryptovault</span>
+runtime.stream_output(channel=<span class="text-brandCyan">"#secure-egress"</span>)</pre>
+              
+              <!-- Console Interactive execution -->
+              <div class="mt-6 border-t border-white/10 pt-4">
+                <div class="text-[11px] text-slate-500 mb-2">RUN LIVE COMPILED RUNTIME</div>
+                <div class="flex items-center space-x-3 bg-slate-950/80 p-3 rounded-lg border border-white/5">
+                  <span class="text-brandFuchsia">$</span>
+                  <input type="text" id="hero-command-input" placeholder="Type: run orchestration" class="bg-transparent border-none outline-none text-white w-full text-xs font-mono" readonly>
+                  <button id="hero-compile-btn" class="bg-brandCyan/20 text-brandCyan hover:bg-brandCyan/30 px-3 py-1 rounded text-[11px] font-bold transition-all border border-brandCyan/30 shrink-0">
+                    EXECUTE
+                  </button>
+                </div>
+                <!-- Simulated output logs -->
+                <div id="hero-compile-output" class="hidden mt-3 p-3 bg-slate-950/50 rounded border border-white/5 max-h-24 overflow-y-auto space-y-1 text-[10px] text-slate-400">
+                  <div class="text-brandCyan">[OK] Compiling dependencies...</div>
+                  <div class="text-brandIndigo">[SYS] Sandboxed environment allocated.</div>
+                  <div class="text-brandViolet">[AGENT] Active nodes: CoreOrchestrationAgent, AnalyticSynthesisNode.</div>
+                  <div class="text-emerald-400">[SUCCESS] Run execution resolved in 0.12ms.</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Network Flow View -->
+            <div id="hero-view-metrics" class="hidden h-full flex flex-col justify-between space-y-4">
+              <div class="flex justify-between items-center text-slate-500 border-b border-white/5 pb-2">
+                <span>// Active Agent Communications</span>
+                <span class="text-brandCyan flex items-center space-x-1">
+                  <span class="w-1.5 h-1.5 rounded-full bg-brandCyan animate-ping"></span>
+                  <span>Live Stream</span>
+                </span>
+              </div>
+              
+              <!-- Network Nodes Visualization -->
+              <div class="relative w-full h-64 border border-white/5 rounded-lg bg-slate-950/60 overflow-hidden flex items-center justify-center">
+                <!-- Glowing particle SVG lines connecting center to branches -->
+                <svg class="absolute inset-0 w-full h-full" viewBox="0 0 400 240">
+                  <defs>
+                    <linearGradient id="glowGrad1" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.8"/>
+                      <stop offset="100%" stop-color="#6366f1" stop-opacity="0.2"/>
+                    </linearGradient>
+                    <linearGradient id="glowGrad2" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#d946ef" stop-opacity="0.8"/>
+                      <stop offset="100%" stop-color="#6366f1" stop-opacity="0.2"/>
+                    </linearGradient>
+                  </defs>
+                  
+                  <!-- Connection paths -->
+                  <path d="M200 120 L80 60" stroke="url(#glowGrad1)" stroke-width="2" class="dash-array-anim"></path>
+                  <path d="M200 120 L320 60" stroke="url(#glowGrad1)" stroke-width="2" class="dash-array-anim"></path>
+                  <path d="M200 120 L100 180" stroke="url(#glowGrad2)" stroke-width="2" class="dash-array-anim"></path>
+                  <path d="M200 120 L300 180" stroke="url(#glowGrad2)" stroke-width="2" class="dash-array-anim"></path>
+                  
+                  <!-- Circles for Nodes -->
+                  <circle cx="200" cy="120" r="14" fill="#030712" stroke="#6366f1" stroke-width="3"></circle>
+                  <circle cx="80" cy="60" r="10" fill="#030712" stroke="#06b6d4" stroke-width="2"></circle>
+                  <circle cx="320" cy="60" r="10" fill="#030712" stroke="#06b6d4" stroke-width="2"></circle>
+                  <circle cx="100" cy="180" r="10" fill="#030712" stroke="#d946ef" stroke-width="2"></circle>
+                  <circle cx="300" cy="180" r="10" fill="#030712" stroke="#d946ef" stroke-width="2"></circle>
+                </svg>
+
+                <!-- Label texts positioned overlays -->
+                <div class="absolute top-[132px] left-[150px] text-[10px] text-brandIndigo font-semibold bg-slate-900 px-2 py-0.5 rounded border border-brandIndigo/30">Orchestrator</div>
+                <div class="absolute top-[35px] left-[35px] text-[9px] text-brandCyan bg-slate-900 px-1.5 py-0.5 rounded border border-brandCyan/20">SQL_Connector</div>
+                <div class="absolute top-[35px] right-[35px] text-[9px] text-brandCyan bg-slate-900 px-1.5 py-0.5 rounded border border-brandCyan/20">Data_Fetcher</div>
+                <div class="absolute bottom-[35px] left-[55px] text-[9px] text-brandFuchsia bg-slate-900 px-1.5 py-0.5 rounded border border-brandFuchsia/20">Sentiment_Model</div>
+                <div class="absolute bottom-[35px] right-[55px] text-[9px] text-brandFuchsia bg-slate-900 px-1.5 py-0.5 rounded border border-brandFuchsia/20">Compliance_Guard</div>
+              </div>
+
+              <!-- Output speed metrics description -->
+              <div class="grid grid-cols-3 gap-2 text-center text-[10px]">
+                <div class="bg-white/5 border border-white/5 p-2 rounded">
+                  <div class="text-slate-500">TOTAL DATA FLOW</div>
+                  <div class="text-brandCyan font-bold mt-1 text-xs">4.82 GB/s</div>
+                </div>
+                <div class="bg-white/5 border border-white/5 p-2 rounded">
+                  <div class="text-slate-500">ACTIVE CHANNELS</div>
+                  <div class="text-brandIndigo font-bold mt-1 text-xs">16 Active</div>
+                </div>
+                <div class="bg-white/5 border border-white/5 p-2 rounded">
+                  <div class="text-slate-500">PACKET ROUTING</div>
+                  <div class="text-brandFuchsia font-bold mt-1 text-xs">99.999% OK</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Column 2: Dashboard Metrics Preview (RHS - 5 Cols) -->
+          <div class="lg:col-span-5 p-6 flex flex-col justify-between space-y-6 text-left">
+            <div>
+              <div class="text-slate-500 font-mono text-[10px] tracking-widest uppercase mb-2">Cognitive Operations Control</div>
+              <h3 class="font-heading font-bold text-xl text-white">Live Node Telemetry</h3>
+              <p class="text-xs text-slate-400 font-light mt-1">Real-time compilation logs and execution speeds aggregated from unified edge environments.</p>
+            </div>
+
+            <!-- Dashboard widgets inside the preview -->
+            <div class="space-y-4">
+              <!-- Widget 1: System Latency indicator -->
+              <div class="p-3 bg-white/[0.02] border border-white/5 rounded-xl flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                  <div class="w-8 h-8 rounded-lg bg-brandCyan/10 border border-brandCyan/20 flex items-center justify-center text-brandCyan">
+                    <i data-lucide="zap" class="w-4 h-4"></i>
+                  </div>
+                  <div>
+                    <div class="text-slate-400 text-xs font-semibold">Edge Execution Speed</div>
+                    <div class="text-[10px] text-slate-500 font-mono">Microsecond overhead</div>
+                  </div>
+                </div>
+                <div class="text-right">
+                  <div class="text-sm font-bold font-mono text-emerald-400">0.12 ms</div>
+                  <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500 border-2 border-slate-950 animate-ping"></span>
+                </div>
+              </div>
+
+              <!-- Widget 2: Active Nodes status -->
+              <div class="p-3 bg-white/[0.02] border border-white/5 rounded-xl flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                  <div class="w-8 h-8 rounded-lg bg-brandIndigo/10 border border-brandIndigo/20 flex items-center justify-center text-brandIndigo">
+                    <i data-lucide="cpu" class="w-4 h-4"></i>
+                  </div>
+                  <div>
+                    <div class="text-slate-400 text-xs font-semibold">Active Engine Cores</div>
+                    <div class="text-[10px] text-slate-500 font-mono">Dynamic auto-scaling</div>
+                  </div>
+                </div>
+                <div class="text-right">
+                  <div class="text-sm font-bold font-mono text-white">8/8 Online</div>
+                  <div class="text-[10px] text-brandIndigo font-mono font-semibold">Optimal load</div>
+                </div>
+              </div>
+
+              <!-- Widget 3: Live Output Chart (Mini SVG Sparkline) -->
+              <div class="p-3 bg-white/[0.02] border border-white/5 rounded-xl space-y-2">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="text-slate-400 font-semibold">Throughput Allocation</span>
+                  <span class="text-[10px] font-mono text-brandFuchsia">Peak: 98.4%</span>
+                </div>
+                <div class="w-full h-8 flex items-end">
+                  <!-- Simulated graph bars -->
+                  <div class="w-[8%] bg-brandFuchsia/20 h-[30%] mr-[4%] rounded-t-sm"></div>
+                  <div class="w-[8%] bg-brandFuchsia/30 h-[45%] mr-[4%] rounded-t-sm"></div>
+                  <div class="w-[8%] bg-brandFuchsia/40 h-[60%] mr-[4%] rounded-t-sm"></div>
+                  <div class="w-[8%] bg-brandIndigo/50 h-[80%] mr-[4%] rounded-t-sm animate-pulse"></div>
+                  <div class="w-[8%] bg-brandIndigo/60 h-[70%] mr-[4%] rounded-t-sm"></div>
+                  <div class="w-[8%] bg-brandCyan/70 h-[90%] mr-[4%] rounded-t-sm"></div>
+                  <div class="w-[8%] bg-brandCyan/80 h-[85%] mr-[4%] rounded-t-sm"></div>
+                  <div class="w-[8%] bg-brandCyan/95 h-[98%] mr-[4%] rounded-t-sm animate-pulse"></div>
+                  <div class="w-[8%] bg-brandCyan/70 h-[65%] mr-[4%] rounded-t-sm"></div>
+                  <div class="w-[8%] bg-brandFuchsia/50 h-[50%] rounded-t-sm"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Footer indicator of the card -->
+            <div class="flex items-center justify-between text-[10px] border-t border-white/5 pt-4 text-slate-500 font-mono">
+              <span>Environment: AWS-us-east-1</span>
+              <span>Uptime: 99.9997%</span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== BRAND LOGO TICKER ==================== -->
+  <section class="w-full border-y border-white/5 bg-slate-950/40 py-8 overflow-hidden z-10 relative">
+    <div class="max-w-6xl mx-auto px-4 mb-4 text-center">
+      <p class="text-[10px] font-mono tracking-widest text-slate-500 uppercase">Orchestrating workloads for world-class digital engineering teams</p>
+    </div>
+    
+    <!-- Scrolling container -->
+    <div class="relative w-full flex overflow-x-hidden">
+      <!-- Gradient overlay LHS and RHS -->
+      <div class="absolute left-0 top-0 bottom-0 w-20 bg-gradient-to-r from-slate-950 to-transparent z-10 pointer-events-none"></div>
+      <div class="absolute right-0 top-0 bottom-0 w-20 bg-gradient-to-l from-slate-950 to-transparent z-10 pointer-events-none"></div>
+
+      <!-- Endless Marquee List -->
+      <div class="flex animate-marquee whitespace-nowrap items-center space-x-16 md:space-x-24 py-2 shrink-0">
+        
+        <!-- Logo 1 -->
+        <div class="flex items-center space-x-2 text-slate-500 hover:text-slate-300 transition-colors duration-300">
+          <i data-lucide="blocks" class="w-6 h-6"></i>
+          <span class="font-heading font-bold tracking-tight text-sm">NEXALINK</span>
+        </div>
+        <!-- Logo 2 -->
+        <div class="flex items-center space-x-2 text-slate-500 hover:text-slate-300 transition-colors duration-300">
+          <i data-lucide="layers" class="w-6 h-6"></i>
+          <span class="font-heading font-bold tracking-tight text-sm">CORETECH</span>
+        </div>
+        <!-- Logo 3 -->
+        <div class="flex items-center space-x-2 text-slate-500 hover:text-slate-300 transition-colors duration-300">
+          <i data-lucide="orbit" class="w-6 h-6"></i>
+          <span class="font-heading font-bold tracking-tight text-sm">ZENITH_AI</span>
+        </div>
+        <!-- Logo 4 -->
+        <div class="flex items-center space-x-2 text-slate-500 hover:text-slate-300 transition-colors duration-300">
+          <i data-lucide="infinity" class="w-6 h-6"></i>
+          <span class="font-heading font-bold tracking-tight text-sm">AETHERFLOW</span>
+        </div>
+        <!-- Logo 5 -->
+        <div class="flex items-center space-x-2 text-slate-500 hover:text-slate-300 transition-colors duration-300">
+          <i data-lucide="shield-check" class="w-6 h-6"></i>
+          <span class="font-heading font-bold tracking-tight text-sm">CRYPTIX</span>
+        </div>
+        <!-- Logo 6 -->
+        <div class="flex items-center space-x-2 text-slate-500 hover:text-slate-300 transition-colors duration-300">
+          <i data-lucide="activity" class="w-6 h-6"></i>
+          <span class="font-heading font-bold tracking-tight text-sm">HYPERSCALE</span>
+        </div>
+
+      </div>
+
+      <!-- Duplicate List for Endless Scrolling Loop -->
+      <div class="flex animate-marquee whitespace-nowrap items-center space-x-16 md:space-x-24 py-2 shrink-0" aria-hidden="true">
+        
+        <!-- Logo 1 -->
+        <div class="flex items-center space-x-2 text-slate-500 hover:text-slate-300 transition-colors duration-300">
+          <i data-lucide="blocks" class="w-6 h-6"></i>
+          <span class="font-heading font-bold tracking-tight text-sm">NEXALINK</span>
+        </div>
+        <!-- Logo 2 -->
+        <div class="flex items-center space-x-2 text-slate-500 hover:text-slate-300 transition-colors duration-300">
+          <i data-lucide="layers" class="w-6 h-6"></i>
+          <span class="font-heading font-bold tracking-tight text-sm">CORETECH</span>
+        </div>
+        <!-- Logo 3 -->
+        <div class="flex items-center space-x-2 text-slate-500 hover:text-slate-300 transition-colors duration-300">
+          <i data-lucide="orbit" class="w-6 h-6"></i>
+          <span class="font-heading font-bold tracking-tight text-sm">ZENITH_AI</span>
+        </div>
+        <!-- Logo 4 -->
+        <div class="flex items-center space-x-2 text-slate-500 hover:text-slate-300 transition-colors duration-300">
+          <i data-lucide="infinity" class="w-6 h-6"></i>
+          <span class="font-heading font-bold tracking-tight text-sm">AETHERFLOW</span>
+        </div>
+        <!-- Logo 5 -->
+        <div class="flex items-center space-x-2 text-slate-500 hover:text-slate-300 transition-colors duration-300">
+          <i data-lucide="shield-check" class="w-6 h-6"></i>
+          <span class="font-heading font-bold tracking-tight text-sm">CRYPTIX</span>
+        </div>
+        <!-- Logo 6 -->
+        <div class="flex items-center space-x-2 text-slate-500 hover:text-slate-300 transition-colors duration-300">
+          <i data-lucide="activity" class="w-6 h-6"></i>
+          <span class="font-heading font-bold tracking-tight text-sm">HYPERSCALE</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FEATURES BENTO GRID SECTION ==================== -->
+  <section id="bento" class="py-24 md:py-36 px-4 max-w-6xl mx-auto z-10 relative">
+    
+    <!-- Section Header -->
+    <div class="text-center max-w-3xl mx-auto mb-20">
+      <span class="text-xs font-bold uppercase tracking-widest text-brandCyan">Unified Agent Architecture</span>
+      <h2 class="font-heading font-bold text-3xl sm:text-5xl mt-3 mb-6 text-gradient tracking-tight">
+        Engineered for Absolute Cognitive Efficiency
+      </h2>
+      <p class="text-slate-400 font-light leading-relaxed">
+        Discover the underlying layers that make Aetheris OS the preferred platform for high-performance agentic automation.
+      </p>
+    </div>
+
+    <!-- Bento Grid Container -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      
+      <!-- Bento Card 1: Col-span-2 (Large, Cognitive Orchestration with Interactive Canvas) -->
+      <div class="md:col-span-2 glass-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between min-h-[380px] shadow-lg transition-all duration-300 hover:border-brandCyan/30 hover:shadow-[0_0_50px_-15px_rgba(6,182,212,0.3)] group relative overflow-hidden">
+        
+        <!-- Background Light Source -->
+        <div class="absolute -right-10 -bottom-10 w-48 h-48 rounded-full bg-brandCyan/5 blur-[50px] group-hover:bg-brandCyan/10 transition-colors duration-500"></div>
+
+        <div>
+          <!-- Title & Icon -->
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-12 h-12 rounded-xl bg-brandCyan/10 border border-brandCyan/20 flex items-center justify-center text-brandCyan group-hover:scale-110 transition-transform duration-300">
+              <i data-lucide="network" class="w-6 h-6"></i>
+            </div>
+            <span class="text-[10px] font-mono text-brandCyan bg-brandCyan/10 px-2.5 py-1 rounded-full uppercase tracking-wider font-semibold">Interactive Widget</span>
+          </div>
+
+          <h3 class="font-heading font-bold text-xl sm:text-2xl text-white mb-2 group-hover:text-brandCyan transition-colors">Cognitive Agent Orchestration</h3>
+          <p class="text-sm text-slate-400 font-light leading-relaxed max-w-md">
+            Click anywhere inside the neural node canvas below to deploy sub-agents and orchestrate automated network links in real time.
+          </p>
+        </div>
+
+        <!-- Interactive Node Canvas Container -->
+        <div id="node-canvas-container" class="relative w-full h-48 bg-slate-950/60 rounded-xl border border-white/5 overflow-hidden mt-6 cursor-crosshair">
+          <div class="absolute top-2 left-3 font-mono text-[9px] text-slate-500 pointer-events-none select-none">// Neural Node Orchestrator: Click inside to spawn node</div>
+          <!-- Grid Overlay -->
+          <div class="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:16px_16px] pointer-events-none"></div>
+          
+          <!-- Node elements injected via JS -->
+          <svg id="node-canvas-svg" class="absolute inset-0 w-full h-full pointer-events-none z-10"></svg>
+          <div id="node-canvas-dom" class="absolute inset-0 z-20"></div>
+        </div>
+
+      </div>
+
+      <!-- Bento Card 2: Col-span-1 (Small, Latency Speedometer/Gauge) -->
+      <div class="md:col-span-1 glass-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between min-h-[380px] shadow-lg transition-all duration-300 hover:border-brandIndigo/30 hover:shadow-[0_0_50px_-15px_rgba(99,102,241,0.3)] group relative overflow-hidden">
+        
+        <div class="absolute -right-10 -top-10 w-48 h-48 rounded-full bg-brandIndigo/5 blur-[50px] group-hover:bg-brandIndigo/10 transition-colors duration-500"></div>
+
+        <div>
+          <!-- Icon -->
+          <div class="w-12 h-12 rounded-xl bg-brandIndigo/10 border border-brandIndigo/20 flex items-center justify-center text-brandIndigo mb-4 group-hover:scale-110 transition-transform duration-300">
+            <i data-lucide="gauge" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-heading font-bold text-xl text-white mb-2 group-hover:text-brandIndigo transition-colors">Microsecond Latency Hub</h3>
+          <p class="text-sm text-slate-400 font-light leading-relaxed">
+            Eliminate processing queues. Experience sub-millisecond execution routes with a highly optimized Rust engine block.
+          </p>
+        </div>
+
+        <!-- Latency Dial Widget -->
+        <div class="mt-6 flex flex-col items-center justify-center p-4 bg-slate-950/60 rounded-xl border border-white/5 relative">
+          <!-- Live Oscillating Speedometer -->
+          <svg class="w-32 h-20" viewBox="0 0 100 60">
+            <!-- Background Arc -->
+            <path d="M 10 50 A 40 40 0 0 1 90 50" fill="none" stroke="#1f2937" stroke-width="8" stroke-linecap="round"/>
+            <!-- Active Glow Arc -->
+            <path d="M 10 50 A 40 40 0 0 1 50 14" fill="none" stroke="url(#cyanGrad)" stroke-width="8" stroke-linecap="round" id="gauge-path"/>
+            <!-- Center Node -->
+            <circle cx="50" cy="50" r="4" fill="#6366f1"/>
+            <!-- Needle pointer -->
+            <line x1="50" y1="50" x2="50" y2="18" stroke="#6366f1" stroke-width="3" stroke-linecap="round" id="gauge-needle" style="transform-origin: 50px 50px; transform: rotate(-45deg); transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);"/>
+            
+            <defs>
+              <linearGradient id="cyanGrad" x1="0" y1="1" x2="1" y2="0">
+                <stop offset="0%" stop-color="#6366f1"/>
+                <stop offset="100%" stop-color="#06b6d4"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <div class="text-center mt-2 font-mono">
+            <span class="text-slate-500 text-[10px] block uppercase tracking-wider font-semibold">Active Latency</span>
+            <span class="text-white font-bold text-lg" id="latency-val">0.12 ms</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bento Card 3: Col-span-1 (Small, Quantum Security Vault / Code logs) -->
+      <div class="md:col-span-1 glass-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between min-h-[380px] shadow-lg transition-all duration-300 hover:border-brandFuchsia/30 hover:shadow-[0_0_50px_-15px_rgba(217,70,239,0.3)] group relative overflow-hidden">
+        
+        <div class="absolute -left-10 -bottom-10 w-48 h-48 rounded-full bg-brandFuchsia/5 blur-[50px] group-hover:bg-brandFuchsia/10 transition-colors duration-500"></div>
+
+        <div>
+          <!-- Icon -->
+          <div class="w-12 h-12 rounded-xl bg-brandFuchsia/10 border border-brandFuchsia/20 flex items-center justify-center text-brandFuchsia mb-4 group-hover:scale-110 transition-transform duration-300">
+            <i data-lucide="shield-alert" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-heading font-bold text-xl text-white mb-2 group-hover:text-brandFuchsia transition-colors">Quantum-Grade Security</h3>
+          <p class="text-sm text-slate-400 font-light leading-relaxed">
+            Sandboxed kernels ensure total workspace isolation, continuously audited and verified using SHA-384 cryptographic integrity tags.
+          </p>
+        </div>
+
+        <!-- Cryptographic Audit Log Widget -->
+        <div class="mt-6 p-4 bg-slate-950/60 rounded-xl border border-white/5 font-mono text-[10px] text-slate-400 min-h-[140px] flex flex-col justify-end overflow-hidden relative">
+          <div class="absolute top-2 left-3 font-mono text-[9px] text-slate-500 select-none uppercase tracking-wider font-bold">// Cryptographic Audit Feed</div>
+          <!-- Log lines will output dynamically here -->
+          <div id="crypto-log-container" class="space-y-1.5 overflow-hidden flex flex-col justify-end h-24">
+            <div><span class="text-brandCyan">[OK]</span> isolated_sandbox_01 loaded.</div>
+            <div><span class="text-brandViolet">[SEC]</span> Integrity audit: verified.</div>
+            <div><span class="text-brandFuchsia">[LOG]</span> Core loop: processing.</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bento Card 4: Col-span-2 (Large, Predictive Analytics Chart) -->
+      <div class="md:col-span-2 glass-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between min-h-[380px] shadow-lg transition-all duration-300 hover:border-brandCyan/30 hover:shadow-[0_0_50px_-15px_rgba(6,182,212,0.3)] group relative overflow-hidden">
+        
+        <div class="absolute -right-10 -bottom-10 w-48 h-48 rounded-full bg-brandCyan/5 blur-[50px] group-hover:bg-brandCyan/10 transition-colors duration-500"></div>
+
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-12 h-12 rounded-xl bg-brandCyan/10 border border-brandCyan/20 flex items-center justify-center text-brandCyan group-hover:scale-110 transition-transform duration-300">
+              <i data-lucide="trending-up" class="w-6 h-6"></i>
+            </div>
+            <span class="text-[10px] font-mono text-brandCyan bg-brandCyan/10 px-2.5 py-1 rounded-full uppercase tracking-wider font-semibold">Hover to Track</span>
+          </div>
+
+          <h3 class="font-heading font-bold text-xl sm:text-2xl text-white mb-2 group-hover:text-brandCyan transition-colors">Predictive Resource Synthesis</h3>
+          <p class="text-sm text-slate-400 font-light leading-relaxed max-w-md">
+            Model CPU overhead and transactions workload allocation before execution. Check predicted telemetry curves instantly.
+          </p>
+        </div>
+
+        <!-- Predictive SVG Chart Widget -->
+        <div id="predictive-chart-card" class="relative w-full h-48 bg-slate-950/60 rounded-xl border border-white/5 mt-6 overflow-hidden cursor-crosshair">
+          <!-- Grid background lines -->
+          <div class="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none"></div>
+
+          <!-- Y axis labels -->
+          <div class="absolute top-2 left-2 text-[9px] font-mono text-slate-500 pointer-events-none font-bold">WORKLOAD (%)</div>
+          <div class="absolute bottom-2 left-2 text-[9px] font-mono text-slate-500 pointer-events-none font-bold">13:00</div>
+          <div class="absolute bottom-2 right-2 text-[9px] font-mono text-slate-500 pointer-events-none font-bold">14:00</div>
+
+          <!-- Chart lines and overlays -->
+          <svg class="absolute inset-0 w-full h-full pointer-events-none z-10" viewBox="0 0 500 160" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="chartGlow" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.3"/>
+                <stop offset="100%" stop-color="#06b6d4" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <!-- Highlight Area -->
+            <path d="M 0 120 Q 80 50 160 80 T 320 30 T 500 60 L 500 160 L 0 160 Z" fill="url(#chartGlow)" />
+            <!-- Stroke path line -->
+            <path d="M 0 120 Q 80 50 160 80 T 320 30 T 500 60" fill="none" stroke="#06b6d4" stroke-width="3" id="predictive-chart-stroke" />
+          </svg>
+
+          <!-- Vertical cursor tracking line (updated via JS) -->
+          <div id="chart-cursor-line" class="absolute top-0 bottom-0 w-[1px] bg-brandCyan/40 hidden pointer-events-none z-20"></div>
+
+          <!-- Floating Tooltip Box (updated via JS) -->
+          <div id="chart-tooltip" class="absolute hidden bg-slate-900/90 border border-brandCyan/30 backdrop-blur-md px-3 py-2 rounded-lg text-[10px] font-mono text-slate-300 pointer-events-none shadow-xl z-30">
+            <div class="text-brandCyan font-semibold">T: <span id="tooltip-time">13:30</span></div>
+            <div class="text-white font-bold">Load: <span id="tooltip-load">62%</span></div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== INTERACTIVE PLAYGROUND (SANDBOX) ==================== -->
+  <section id="sandbox" class="py-24 md:py-36 px-4 bg-gradient-to-b from-slate-950 via-slate-900/40 to-slate-950 z-10 relative">
+    <div class="max-w-6xl mx-auto">
+      
+      <!-- Grid Layout Header and Sandbox Block -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- LHS Content -->
+        <div class="lg:col-span-5 space-y-6 text-left">
+          <span class="text-xs font-bold uppercase tracking-widest text-brandFuchsia">AI Agent Environment</span>
+          <h2 class="font-heading font-extrabold text-3xl sm:text-5xl text-gradient tracking-tight leading-tight">
+            Compile Complex Systems in Seconds
+          </h2>
+          <p class="text-slate-400 font-light leading-relaxed">
+            Write or pick a declarative mission command. Aetheris immediately spins up individual agent contexts, structures tasks, and validates compliance rules.
+          </p>
+
+          <!-- Selection prompts for testing -->
+          <div class="space-y-3 pt-4">
+            <div class="text-xs font-semibold text-slate-500 uppercase tracking-widest">// Pick a sample workload scenario</div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="selectPresetPrompt(1)" class="px-4 py-2 rounded-full text-xs font-semibold glass-card border-white/10 hover:border-brandFuchsia/40 hover:bg-brandFuchsia/5 transition-all text-slate-300">
+                Data pipeline audit
+              </button>
+              <button onclick="selectPresetPrompt(2)" class="px-4 py-2 rounded-full text-xs font-semibold glass-card border-white/10 hover:border-brandFuchsia/40 hover:bg-brandFuchsia/5 transition-all text-slate-300">
+                Server vulnerability check
+              </button>
+              <button onclick="selectPresetPrompt(3)" class="px-4 py-2 rounded-full text-xs font-semibold glass-card border-white/10 hover:border-brandFuchsia/40 hover:bg-brandFuchsia/5 transition-all text-slate-300">
+                Cross-border payments draft
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- RHS Dynamic Console Playground -->
+        <div class="lg:col-span-7 glass-card rounded-2xl border border-white/10 overflow-hidden shadow-2xl relative bg-slate-950/40 p-6 flex flex-col justify-between">
+          
+          <!-- Outer border glow overlay -->
+          <div class="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-brandFuchsia/50 to-transparent"></div>
+
+          <!-- Title Bar -->
+          <div class="flex items-center justify-between pb-4 border-b border-white/5 mb-6">
+            <div class="flex items-center space-x-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-brandFuchsia"></span>
+              <span class="font-mono text-xs font-semibold text-white uppercase tracking-wider">Aetheris Compiler Console</span>
+            </div>
+            <span class="text-[10px] font-mono text-slate-500">ID: SEC_RUN_A14</span>
+          </div>
+
+          <!-- Prompt Box Input -->
+          <div class="space-y-4">
+            <div class="bg-slate-950 rounded-xl border border-white/5 p-4 flex items-center space-x-3 shadow-inner">
+              <i data-lucide="terminal" class="w-5 h-5 text-brandFuchsia shrink-0"></i>
+              <input type="text" id="sandbox-input" placeholder="Type a logical mission command here..." class="bg-transparent border-none outline-none text-sm text-white w-full font-mono placeholder:text-slate-600 focus:ring-0">
+              <button onclick="startSandboxWorkflow()" class="glow-hover bg-brandFuchsia hover:bg-fuchsia-600 text-white font-bold text-xs uppercase px-4 py-2.5 rounded-lg shrink-0 transition-transform active:scale-95 shadow-[0_0_20px_rgba(217,70,239,0.3)]">
+                Compile & Run
+              </button>
+            </div>
+
+            <!-- Task Workflow Flowchart Nodes -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 py-4 relative">
+              <!-- Visual path background arrows -->
+              <div class="hidden sm:block absolute top-[50%] left-[28%] w-[12%] h-[1px] border-t-2 border-dashed border-white/10 z-0"></div>
+              <div class="hidden sm:block absolute top-[50%] left-[62%] w-[12%] h-[1px] border-t-2 border-dashed border-white/10 z-0"></div>
+
+              <!-- Task 1 -->
+              <div id="sandbox-node-1" class="glass-card rounded-xl p-4 border-white/5 flex flex-col items-center text-center space-y-2 relative z-10 transition-all duration-300">
+                <div class="w-8 h-8 rounded-full bg-slate-900 border border-white/10 flex items-center justify-center text-slate-400 transition-colors" id="sandbox-icon-1">
+                  <i data-lucide="database" class="w-4 h-4"></i>
+                </div>
+                <div class="font-heading font-semibold text-xs text-white">1. Query Node</div>
+                <div class="text-[9px] font-mono text-slate-500" id="sandbox-state-1">STATUS: IDLE</div>
+              </div>
+
+              <!-- Task 2 -->
+              <div id="sandbox-node-2" class="glass-card rounded-xl p-4 border-white/5 flex flex-col items-center text-center space-y-2 relative z-10 transition-all duration-300">
+                <div class="w-8 h-8 rounded-full bg-slate-900 border border-white/10 flex items-center justify-center text-slate-400 transition-colors" id="sandbox-icon-2">
+                  <i data-lucide="cpu" class="w-4 h-4"></i>
+                </div>
+                <div class="font-heading font-semibold text-xs text-white">2. Reasoning Model</div>
+                <div class="text-[9px] font-mono text-slate-500" id="sandbox-state-2">STATUS: IDLE</div>
+              </div>
+
+              <!-- Task 3 -->
+              <div id="sandbox-node-3" class="glass-card rounded-xl p-4 border-white/5 flex flex-col items-center text-center space-y-2 relative z-10 transition-all duration-300">
+                <div class="w-8 h-8 rounded-full bg-slate-900 border border-white/10 flex items-center justify-center text-slate-400 transition-colors" id="sandbox-icon-3">
+                  <i data-lucide="shield-check" class="w-4 h-4"></i>
+                </div>
+                <div class="font-heading font-semibold text-xs text-white">3. Compliance Check</div>
+                <div class="text-[9px] font-mono text-slate-500" id="sandbox-state-3">STATUS: IDLE</div>
+              </div>
+            </div>
+
+            <!-- Terminal Code Output Box -->
+            <div class="bg-slate-950/80 rounded-xl border border-white/5 p-4 font-mono text-xs text-slate-400 min-h-[120px] max-h-[140px] overflow-y-auto space-y-1 scroll-smooth" id="sandbox-terminal-output">
+              <div class="text-slate-600">// Output display logs will be rendered here upon execution...</div>
+            </div>
+
+          </div>
+
+          <!-- Total Execution Status indicator -->
+          <div class="flex justify-between items-center text-[10px] text-slate-500 border-t border-white/5 pt-4 mt-6 font-mono">
+            <div>ISOLATION SECURITY: <span class="text-emerald-400 font-bold">100% OK</span></div>
+            <div id="sandbox-elapsed">ELAPSED: --</div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== SPECIFICATIONS SECTION ==================== -->
+  <section id="pricing" class="py-24 md:py-36 px-4 max-w-6xl mx-auto z-10 relative">
+    
+    <!-- Section Header -->
+    <div class="text-center max-w-3xl mx-auto mb-20">
+      <span class="text-xs font-bold uppercase tracking-widest text-brandCyan">Deployment Specs</span>
+      <h2 class="font-heading font-bold text-3xl sm:text-5xl mt-3 mb-6 text-gradient tracking-tight">
+        Engineered for High-Frequency Demands
+      </h2>
+      <p class="text-slate-400 font-light leading-relaxed">
+        Choose the model deployment architecture that matches your enterprise security and performance targets.
+      </p>
+    </div>
+
+    <!-- 3 Tier Specifications Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+      
+      <!-- Tier 1: Sandbox Core -->
+      <div class="glass-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between border-white/5 hover:border-slate-700 transition-all duration-300 relative group">
+        <div>
+          <div class="text-xs font-mono text-brandCyan font-bold uppercase tracking-wider mb-2">Developers</div>
+          <h3 class="font-heading font-bold text-2xl text-white mb-2">Sandbox Core</h3>
+          <p class="text-xs text-slate-400 font-light leading-relaxed mb-6">For experimental engineering, prototyping, and testing agent logic models.</p>
+          
+          <div class="flex items-baseline space-x-1 mb-8">
+            <span class="text-3xl font-extrabold text-white font-heading">$0</span>
+            <span class="text-xs text-slate-500 font-mono">/ Developer Hub</span>
+          </div>
+
+          <!-- Checklists -->
+          <ul class="space-y-3.5 mb-8 text-xs text-slate-300">
+            <li class="flex items-center space-x-2.5">
+              <i data-lucide="check" class="w-4 h-4 text-brandCyan shrink-0"></i>
+              <span>Shared execution threads (up to 3 concurrent)</span>
+            </li>
+            <li class="flex items-center space-x-2.5">
+              <i data-lucide="check" class="w-4 h-4 text-brandCyan shrink-0"></i>
+              <span>Maximum latency envelope: ~50ms</span>
+            </li>
+            <li class="flex items-center space-x-2.5">
+              <i data-lucide="check" class="w-4 h-4 text-brandCyan shrink-0"></i>
+              <span>TLS cryptographic transport</span>
+            </li>
+            <li class="flex items-center space-x-2.5">
+              <i data-lucide="check" class="w-4 h-4 text-brandCyan shrink-0"></i>
+              <span>Developer community support</span>
+            </li>
+          </ul>
+        </div>
+        <a href="#sandbox" class="w-full text-center py-3 rounded-xl text-xs font-bold bg-white/5 hover:bg-white/10 text-white border border-white/10 hover:border-white/20 transition-all duration-200">
+          Deploy Core Instantly
+        </a>
+      </div>
+
+      <!-- Tier 2: Dedicated Cloud Node (Recommended) -->
+      <div class="glass-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between border-brandIndigo/30 shadow-[0_0_60px_-15px_rgba(99,102,241,0.2)] transition-all duration-300 relative group bg-slate-950">
+        
+        <!-- Highlight Badge -->
+        <div class="absolute -top-3.5 left-6 bg-gradient-to-r from-brandIndigo to-brandViolet text-[9px] font-bold tracking-widest text-white uppercase px-3 py-1 rounded-full border border-brandIndigo/40">
+          Recommended Choice
+        </div>
+
+        <div>
+          <div class="text-xs font-mono text-brandIndigo font-bold uppercase tracking-wider mb-2">Scale Platform</div>
+          <h3 class="font-heading font-bold text-2xl text-white mb-2">Dedicated Node</h3>
+          <p class="text-xs text-slate-400 font-light leading-relaxed mb-6">For high-throughput applications requiring microsecond latency targets.</p>
+          
+          <div class="flex items-baseline space-x-1 mb-8">
+            <span class="text-3xl font-extrabold text-white font-heading">$299</span>
+            <span class="text-xs text-slate-500 font-mono">/ Dedicated Node / Mo</span>
+          </div>
+
+          <!-- Checklists -->
+          <ul class="space-y-3.5 mb-8 text-xs text-slate-300">
+            <li class="flex items-center space-x-2.5">
+              <i data-lucide="check" class="w-4 h-4 text-brandIndigo shrink-0"></i>
+              <span class="font-semibold text-white">Microsecond routing target (0.12ms)</span>
+            </li>
+            <li class="flex items-center space-x-2.5">
+              <i data-lucide="check" class="w-4 h-4 text-brandIndigo shrink-0"></i>
+              <span>Dedicated CPU nodes (Intel Xeon/AWS)</span>
+            </li>
+            <li class="flex items-center space-x-2.5">
+              <i data-lucide="check" class="w-4 h-4 text-brandIndigo shrink-0"></i>
+              <span>Kernel-level isolated virtualization sandboxes</span>
+            </li>
+            <li class="flex items-center space-x-2.5">
+              <i data-lucide="check" class="w-4 h-4 text-brandIndigo shrink-0"></i>
+              <span>99.999% SLA availability threshold</span>
+            </li>
+            <li class="flex items-center space-x-2.5">
+              <i data-lucide="check" class="w-4 h-4 text-brandIndigo shrink-0"></i>
+              <span>24/7 dedicated engineering console support</span>
+            </li>
+          </ul>
+        </div>
+        <a href="#sandbox" class="glow-hover w-full text-center py-3 rounded-xl text-xs font-bold bg-gradient-to-r from-brandIndigo to-brandViolet hover:from-brandCyan hover:to-brandIndigo text-white shadow-[0_4px_15px_rgba(99,102,241,0.2)] transition-all duration-200">
+          Deploy Dedicated Node
+        </a>
+      </div>
+
+      <!-- Tier 3: Enterprise Cluster -->
+      <div class="glass-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between border-white/5 hover:border-slate-700 transition-all duration-300 relative group">
+        <div>
+          <div class="text-xs font-mono text-brandFuchsia font-bold uppercase tracking-wider mb-2">Custom Clusters</div>
+          <h3 class="font-heading font-bold text-2xl text-white mb-2">Enterprise Cluster</h3>
+          <p class="text-xs text-slate-400 font-light leading-relaxed mb-6">For global corporate infrastructure requiring custom multi-region setups.</p>
+          
+          <div class="flex items-baseline space-x-1 mb-8">
+            <span class="text-3xl font-extrabold text-white font-heading">Custom</span>
+            <span class="text-xs text-slate-500 font-mono">/ Hybrid Setup</span>
+          </div>
+
+          <!-- Checklists -->
+          <ul class="space-y-3.5 mb-8 text-xs text-slate-300">
+            <li class="flex items-center space-x-2.5">
+              <i data-lucide="check" class="w-4 h-4 text-brandFuchsia shrink-0"></i>
+              <span>Custom multi-agent context databases</span>
+            </li>
+            <li class="flex items-center space-x-2.5">
+              <i data-lucide="check" class="w-4 h-4 text-brandFuchsia shrink-0"></i>
+              <span>On-premise hardware cluster virtualization</span>
+            </li>
+            <li class="flex items-center space-x-2.5">
+              <i data-lucide="check" class="w-4 h-4 text-brandFuchsia shrink-0"></i>
+              <span>Quantum key encryption distribution (QKD)</span>
+            </li>
+            <li class="flex items-center space-x-2.5">
+              <i data-lucide="check" class="w-4 h-4 text-brandFuchsia shrink-0"></i>
+              <span>Custom integration SLAs (up to 99.9999% uptime)</span>
+            </li>
+            <li class="flex items-center space-x-2.5">
+              <i data-lucide="check" class="w-4 h-4 text-brandFuchsia shrink-0"></i>
+              <span>Dedicated Technical Account Managers (TAM)</span>
+            </li>
+          </ul>
+        </div>
+        <a href="#sandbox" class="w-full text-center py-3 rounded-xl text-xs font-bold bg-white/5 hover:bg-white/10 text-white border border-white/10 hover:border-white/20 transition-all duration-200">
+          Inquire Custom Specs
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== PREMIUM FOOTER ==================== -->
+  <footer id="docs" class="border-t border-white/5 bg-slate-950/80 pt-20 pb-10 px-4 relative z-10">
+    <div class="max-w-6xl mx-auto">
+      
+      <!-- Footer grid -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-12 mb-16">
+        
+        <!-- Column 1: Brand details (LHS - 4 Cols) -->
+        <div class="md:col-span-4 space-y-6">
+          <a href="#" class="flex items-center space-x-3 group">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-brandCyan via-brandIndigo to-brandFuchsia flex items-center justify-center p-[2px]">
+              <div class="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center">
+                <svg class="w-4.5 h-4.5 text-brandCyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="4" class="fill-brandIndigo/20"></circle>
+                  <ellipse cx="12" cy="12" rx="10" ry="3" transform="rotate(45 12 12)"></ellipse>
+                  <ellipse cx="12" cy="12" rx="10" ry="3" transform="rotate(-45 12 12)"></ellipse>
+                </svg>
+              </div>
+            </div>
+            <span class="font-heading font-extrabold text-lg tracking-tight text-white">Aetheris</span>
+          </a>
+          <p class="text-xs text-slate-400 font-light leading-relaxed max-w-sm">
+            Deploy secure, sandboxed multi-agent applications capable of cognitive tasks collaboration with ultra-low latency routing envelopes.
+          </p>
+          <!-- Social Icons -->
+          <div class="flex items-center space-x-4">
+            <a href="#" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 flex items-center justify-center text-slate-400 hover:text-white border border-white/5 transition-all">
+              <i data-lucide="github" class="w-4 h-4"></i>
+            </a>
+            <a href="#" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 flex items-center justify-center text-slate-400 hover:text-white border border-white/5 transition-all">
+              <i data-lucide="twitter" class="w-4 h-4"></i>
+            </a>
+            <a href="#" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 flex items-center justify-center text-slate-400 hover:text-white border border-white/5 transition-all">
+              <i data-lucide="linkedin" class="w-4 h-4"></i>
+            </a>
+            <a href="#" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 flex items-center justify-center text-slate-400 hover:text-white border border-white/5 transition-all">
+              <i data-lucide="message-square" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Column 2: Links (Product - 2 Cols) -->
+        <div class="md:col-span-2 space-y-4 text-xs">
+          <h4 class="font-heading font-bold text-slate-300 uppercase tracking-widest text-[10px]">Product</h4>
+          <ul class="space-y-2.5 text-slate-400">
+            <li><a href="#features" class="hover:text-brandCyan transition-colors">Cognitive Runtime</a></li>
+            <li><a href="#bento" class="hover:text-brandCyan transition-colors">Bento Orchestrator</a></li>
+            <li><a href="#sandbox" class="hover:text-brandCyan transition-colors">Audit Console</a></li>
+            <li><a href="#pricing" class="hover:text-brandCyan transition-colors">Developer Core</a></li>
+            <li><a href="#pricing" class="hover:text-brandCyan transition-colors">Enterprise Specs</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Links (Developers - 2 Cols) -->
+        <div class="md:col-span-2 space-y-4 text-xs">
+          <h4 class="font-heading font-bold text-slate-300 uppercase tracking-widest text-[10px]">Developers</h4>
+          <ul class="space-y-2.5 text-slate-400">
+            <li><a href="#" class="hover:text-brandCyan transition-colors">Documentation</a></li>
+            <li><a href="#" class="hover:text-brandCyan transition-colors">System Schema API</a></li>
+            <li><a href="#" class="hover:text-brandCyan transition-colors">Agent Framework</a></li>
+            <li><a href="#" class="hover:text-brandCyan transition-colors">Platform Status</a></li>
+            <li><a href="#" class="hover:text-brandCyan transition-colors">GitHub Repository</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Newsletter Form (RHS - 4 Cols) -->
+        <div class="md:col-span-4 space-y-4 text-left">
+          <h4 class="font-heading font-bold text-slate-300 uppercase tracking-widest text-[10px]">Subscribe for updates</h4>
+          <p class="text-xs text-slate-400 font-light">Join 15,000+ engineers receiving critical updates on autonomous cognitive software architectures.</p>
+          
+          <form id="newsletter-form" class="space-y-2" onsubmit="handleNewsletterSubmit(event)">
+            <div class="flex items-center space-x-2 bg-slate-950 p-2.5 rounded-lg border border-white/5">
+              <i data-lucide="mail" class="w-4.5 h-4.5 text-slate-500 shrink-0"></i>
+              <input type="email" id="newsletter-email" required placeholder="Enter developer email..." class="bg-transparent border-none outline-none text-xs text-white w-full font-mono placeholder:text-slate-600 focus:ring-0">
+              <button type="submit" class="glow-hover bg-brandCyan hover:bg-cyan-500 text-slate-950 font-extrabold text-[10px] uppercase px-4.5 py-2 rounded-md transition-transform shrink-0 active:scale-95 shadow-md">
+                Join
+              </button>
+            </div>
+            <div id="newsletter-success" class="hidden text-[10px] text-emerald-400 font-mono mt-2">
+              <i data-lucide="check" class="inline w-3 h-3 mr-1"></i> Subscription confirmed! Welcome to Aetheris Core.
+            </div>
+          </form>
+        </div>
+
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="flex flex-col sm:flex-row items-center justify-between pt-8 border-t border-white/5 text-[10px] text-slate-500 font-mono">
+        <p>&copy; 2026 Aetheris Labs Inc. All engineering rights reserved.</p>
+        <div class="flex space-x-6 mt-4 sm:mt-0">
+          <a href="#" class="hover:text-white transition-colors">Security Policy</a>
+          <a href="#" class="hover:text-white transition-colors">Terms of Operations</a>
+          <a href="#" class="hover:text-white transition-colors">Privacy Vault</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ==================== LOGICAL JAVASCRIPT ==================== -->
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    // ---------------- MOBILE MENU LOGIC ----------------
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileCloseBtn = document.getElementById('mobile-close-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.remove('hidden');
+    });
+
+    const closeMobileMenu = () => {
+      mobileMenu.classList.add('hidden');
+    };
+
+    mobileCloseBtn.addEventListener('click', closeMobileMenu);
+    mobileLinks.forEach(link => link.addEventListener('click', closeMobileMenu));
+
+
+    // ---------------- HERO TAB SWITCHER ----------------
+    function switchHeroTab(tab) {
+      const btnCode = document.getElementById('hero-tab-code');
+      const btnMetrics = document.getElementById('hero-tab-metrics');
+      const viewCode = document.getElementById('hero-view-code');
+      const viewMetrics = document.getElementById('hero-view-metrics');
+
+      if (tab === 'code') {
+        btnCode.className = "px-3 py-1 rounded-md text-[11px] font-mono font-medium transition-colors bg-white/5 text-white border border-white/10";
+        btnMetrics.className = "px-3 py-1 rounded-md text-[11px] font-mono font-medium transition-colors hover:bg-white/5 text-slate-400";
+        viewCode.classList.remove('hidden');
+        viewMetrics.classList.add('hidden');
+      } else {
+        btnMetrics.className = "px-3 py-1 rounded-md text-[11px] font-mono font-medium transition-colors bg-white/5 text-white border border-white/10";
+        btnCode.className = "px-3 py-1 rounded-md text-[11px] font-mono font-medium transition-colors hover:bg-white/5 text-slate-400";
+        viewMetrics.classList.remove('hidden');
+        viewCode.classList.add('hidden');
+      }
+    }
+
+
+    // ---------------- HERO CODE LIVE EXECUTION ----------------
+    const compileBtn = document.getElementById('hero-compile-btn');
+    const commandInput = document.getElementById('hero-command-input');
+    const compileOutput = document.getElementById('hero-compile-output');
+    let compileAnimating = false;
+
+    // Simulate compiler loading and logging sequence
+    compileBtn.addEventListener('click', () => {
+      if (compileAnimating) return;
+      compileAnimating = true;
+      compileBtn.classList.add('opacity-50');
+      
+      // Auto-type prompt into command line
+      commandInput.value = '';
+      const commandString = "python run_orchestrator_node.py";
+      let index = 0;
+      
+      const typeInterval = setInterval(() => {
+        if (index < commandString.length) {
+          commandInput.value += commandString.charAt(index);
+          index++;
+        } else {
+          clearInterval(typeInterval);
+          
+          // Complete typing. Reveal output screen step by step
+          compileOutput.classList.remove('hidden');
+          compileOutput.innerHTML = '';
+          
+          const logs = [
+            '<div class="text-brandCyan">[OK] Compiling neural syntax...</div>',
+            '<div class="text-brandIndigo">[SYS] Isolating sandbox namespace core_sandbox_a4</div>',
+            '<div class="text-brandViolet">[AGENT] Spawning child data aggregation agent...</div>',
+            '<div class="text-brandFuchsia">[SEC] Verifying TLS 1.3 key distribution index... [OK]</div>',
+            '<div class="text-emerald-400 font-bold">[SUCCESS] Agent node communication verified in 0.12ms.</div>'
+          ];
+          
+          let logIndex = 0;
+          const logInterval = setInterval(() => {
+            if (logIndex < logs.length) {
+              compileOutput.innerHTML += logs[logIndex];
+              compileOutput.scrollTop = compileOutput.scrollHeight;
+              logIndex++;
+            } else {
+              clearInterval(logInterval);
+              compileBtn.classList.remove('opacity-50');
+              compileAnimating = false;
+            }
+          }, 350);
+        }
+      }, 40);
+    });
+
+
+    // ---------------- BENTO CARD 1: INTERACTIVE NODE CANVAS ----------------
+    const canvasContainer = document.getElementById('node-canvas-container');
+    const svgLayer = document.getElementById('node-canvas-svg');
+    const domLayer = document.getElementById('node-canvas-dom');
+    
+    // Initial static nodes in canvas
+    let nodesList = [
+      { id: 'n1', x: 80, y: 50, label: 'Sensor_Node' },
+      { id: 'n2', x: 260, y: 40, label: 'Analytics_Core' },
+      { id: 'n3', x: 180, y: 120, label: 'Core_Logic' },
+      { id: 'n4', x: 380, y: 110, label: 'Egress_Gateway' },
+    ];
+    let nodeCounter = 5;
+
+    // Draw initial connections and elements
+    function drawNodeCanvas() {
+      // Clear SVGs & DOM
+      svgLayer.innerHTML = '';
+      domLayer.innerHTML = '';
+
+      // Redraw links between close nodes
+      for (let i = 0; i < nodesList.length; i++) {
+        for (let j = i + 1; j < nodesList.length; j++) {
+          const dist = Math.hypot(nodesList[i].x - nodesList[j].x, nodesList[i].y - nodesList[j].y);
+          if (dist < 180) {
+            // Draw link line
+            const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+            line.setAttribute("x1", nodesList[i].x);
+            line.setAttribute("y1", nodesList[i].y);
+            line.setAttribute("x2", nodesList[j].x);
+            line.setAttribute("y2", nodesList[j].y);
+            line.setAttribute("stroke", "rgba(99,102,241,0.2)");
+            line.setAttribute("stroke-width", "1");
+            svgLayer.appendChild(line);
+
+            // Draw floating particle along line
+            const pulseCircle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+            pulseCircle.setAttribute("r", "2");
+            pulseCircle.setAttribute("fill", "#06b6d4");
+            svgLayer.appendChild(pulseCircle);
+
+            // Simple animate flow of particles
+            let progress = 0;
+            const flowSpeed = 0.005 + Math.random() * 0.008;
+            function animateFlow() {
+              progress += flowSpeed;
+              if (progress > 1) progress = 0;
+              
+              const xPos = nodesList[i].x + (nodesList[j].x - nodesList[i].x) * progress;
+              const yPos = nodesList[i].y + (nodesList[j].y - nodesList[i].y) * progress;
+              pulseCircle.setAttribute("cx", xPos);
+              pulseCircle.setAttribute("cy", yPos);
+              
+              requestAnimationFrame(animateFlow);
+            }
+            animateFlow();
+          }
+        }
+      }
+
+      // Render nodes as DOM items so they hover and style nicely
+      nodesList.forEach(node => {
+        const item = document.createElement('div');
+        item.className = "absolute w-4 h-4 rounded-full bg-slate-950 border-2 border-brandCyan cursor-pointer flex items-center justify-center transform -translate-x-1/2 -translate-y-1/2 group-hover:scale-125 hover:border-brandFuchsia transition-all duration-300 shadow-[0_0_10px_rgba(6,182,212,0.6)]";
+        item.style.left = `${node.x}px`;
+        item.style.top = `${node.y}px`;
+
+        // Small indicator pulse ring
+        const pulseRing = document.createElement('div');
+        pulseRing.className = "absolute inset-0 rounded-full border border-brandCyan animate-ping opacity-30 pointer-events-none";
+        item.appendChild(pulseRing);
+
+        // Tooltip label text
+        const textLabel = document.createElement('span');
+        textLabel.className = "absolute top-6 left-1/2 transform -translate-x-1/2 bg-slate-900 border border-white/10 px-2 py-0.5 rounded text-[8px] text-slate-300 font-mono font-semibold opacity-70 whitespace-nowrap pointer-events-none";
+        textLabel.innerText = node.label;
+        item.appendChild(textLabel);
+
+        // Hover events
+        item.addEventListener('mouseenter', () => {
+          item.style.borderColor = "#d946ef";
+          item.style.boxShadow = "0 0 15px rgba(217,70,239,0.9)";
+        });
+        item.addEventListener('mouseleave', () => {
+          item.style.borderColor = "#06b6d4";
+          item.style.boxShadow = "0 0 10px rgba(6,182,212,0.6)";
+        });
+
+        domLayer.appendChild(item);
+      });
+    }
+
+    // Capture click in canvas to add a new node
+    canvasContainer.addEventListener('click', (e) => {
+      // Account for click bounding box
+      const rect = canvasContainer.getBoundingClientRect();
+      const clickX = e.clientX - rect.left;
+      const clickY = e.clientY - rect.top;
+
+      // Add to node lists
+      nodesList.push({
+        id: `n${nodeCounter}`,
+        x: clickX,
+        y: clickY,
+        label: `Agent_Node_0${nodeCounter}`
+      });
+      nodeCounter++;
+      
+      // Re-render
+      drawNodeCanvas();
+    });
+
+    // Run initial canvas paint
+    drawNodeCanvas();
+
+
+    // ---------------- BENTO CARD 2: SPEEDOMETER DIAL OSCILLATOR ----------------
+    const needle = document.getElementById('gauge-needle');
+    const latencyVal = document.getElementById('latency-val');
+    const gaugePath = document.getElementById('gauge-path');
+
+    function updateLatencyDial() {
+      // Generate realistic noise latency metrics
+      const latencyNum = (0.08 + Math.random() * 0.07).toFixed(2);
+      latencyVal.innerText = `${latencyNum} ms`;
+
+      // Convert value index to degree rotation index
+      // 0.08ms is roughly -45deg, 0.15ms is roughly 45deg
+      const maxVal = 0.15;
+      const minVal = 0.08;
+      const percent = (latencyNum - minVal) / (maxVal - minVal);
+      const degree = -45 + (percent * 90);
+      needle.style.transform = `rotate(${degree}deg)`;
+      
+      // Periodically trigger next sweep
+      setTimeout(updateLatencyDial, 800 + Math.random() * 600);
+    }
+    updateLatencyDial();
+
+
+    // ---------------- BENTO CARD 3: AUDIT FEED LOGGER ----------------
+    const cryptoLogContainer = document.getElementById('crypto-log-container');
+    const logPhrases = [
+      'SYSTEM: Sandbox initialization verified.',
+      'CRYPTO: Ephemeral RSA-4096 handshake initiated.',
+      'AUDIT: Local state integrity matches hash (SHA-384).',
+      'SHIELD: Virtualized context isolated at kernel level.',
+      'TLS: Connection established from edge IP 84.14.92.12.',
+      'COMPLIANCE: Outbound packets routing validated.',
+      'SYSTEM: Syncing memory pools to distributed cluster.',
+      'AGENT: Process sub-task compilation resolved (0.11ms).'
+    ];
+
+    function appendNewCryptoLog() {
+      // Create new div log
+      const logDiv = document.createElement('div');
+      const randomPhrase = logPhrases[Math.floor(Math.random() * logPhrases.length)];
+      
+      // Color tags based on phrase context
+      let logText = '';
+      if (randomPhrase.includes('SYSTEM')) {
+        logText = `<span class="text-brandCyan">[OK]</span> ${randomPhrase}`;
+      } else if (randomPhrase.includes('CRYPTO') || randomPhrase.includes('TLS')) {
+        logText = `<span class="text-brandIndigo">[SEC]</span> ${randomPhrase}`;
+      } else if (randomPhrase.includes('SHIELD') || randomPhrase.includes('COMPLIANCE')) {
+        logText = `<span class="text-brandFuchsia">[GWD]</span> ${randomPhrase}`;
+      } else {
+        logText = `<span class="text-slate-500">[LOG]</span> ${randomPhrase}`;
+      }
+      
+      logDiv.innerHTML = logText;
+      cryptoLogContainer.appendChild(logDiv);
+
+      // Keep maximum 6 logs in screen to prevent height overflow
+      if (cryptoLogContainer.children.length > 5) {
+        cryptoLogContainer.removeChild(cryptoLogContainer.children[0]);
+      }
+
+      setTimeout(appendNewCryptoLog, 1800 + Math.random() * 1200);
+    }
+    appendNewCryptoLog();
+
+
+    // ---------------- BENTO CARD 4: PREDICTIVE CHART CURSOR HOVER ----------------
+    const chartCard = document.getElementById('predictive-chart-card');
+    const chartCursorLine = document.getElementById('chart-cursor-line');
+    const chartTooltip = document.getElementById('chart-tooltip');
+    const tooltipTime = document.getElementById('tooltip-time');
+    const tooltipLoad = document.getElementById('tooltip-load');
+
+    chartCard.addEventListener('mousemove', (e) => {
+      const rect = chartCard.getBoundingClientRect();
+      const hoverX = e.clientX - rect.left;
+      const hoverY = e.clientY - rect.top;
+
+      // Show overlay guide cursor and tooltip box
+      chartCursorLine.classList.remove('hidden');
+      chartTooltip.classList.remove('hidden');
+
+      // Update cursor vertical position
+      chartCursorLine.style.left = `${hoverX}px`;
+
+      // Update Tooltip values based on x position
+      const percentage = hoverX / rect.width;
+      
+      // Calculate fake hour and load indexes
+      const totalMinutes = 60; // 13:00 to 14:00
+      const currentMinute = Math.floor(percentage * totalMinutes);
+      const displayTime = `13:${currentMinute.toString().padStart(2, '0')}`;
+      
+      // Generate load curve (parabolic/sine shape match)
+      const loadFactor = Math.sin(percentage * Math.PI * 2) * 25 + 50 + (Math.sin(percentage * 10) * 5);
+      const displayLoad = `${Math.round(Math.max(10, Math.min(100, loadFactor)))}%`;
+
+      tooltipTime.innerText = displayTime;
+      tooltipLoad.innerText = displayLoad;
+
+      // Tooltip position offsets
+      let tooltipX = hoverX + 15;
+      let tooltipY = hoverY - 55;
+
+      // Avoid edge overflow limits
+      if (tooltipX + 110 > rect.width) {
+        tooltipX = hoverX - 115;
+      }
+      if (tooltipY < 10) {
+        tooltipY = hoverY + 15;
+      }
+
+      chartTooltip.style.left = `${tooltipX}px`;
+      chartTooltip.style.top = `${tooltipY}px`;
+    });
+
+    chartCard.addEventListener('mouseleave', () => {
+      chartCursorLine.classList.add('hidden');
+      chartTooltip.classList.add('hidden');
+    });
+
+
+    // ---------------- INTERACTIVE PLAYGROUND SANDBOX WORKFLOW ----------------
+    const sandboxInput = document.getElementById('sandbox-input');
+    const sandboxTerm = document.getElementById('sandbox-terminal-output');
+    const node1 = document.getElementById('sandbox-node-1');
+    const node2 = document.getElementById('sandbox-node-2');
+    const node3 = document.getElementById('sandbox-node-3');
+    const icon1 = document.getElementById('sandbox-icon-1');
+    const icon2 = document.getElementById('sandbox-icon-2');
+    const icon3 = document.getElementById('sandbox-icon-3');
+    const status1 = document.getElementById('sandbox-state-1');
+    const status2 = document.getElementById('sandbox-state-2');
+    const status3 = document.getElementById('sandbox-state-3');
+    const elapsedLabel = document.getElementById('sandbox-elapsed');
+
+    let sandboxExecuting = false;
+
+    // Presets definitions
+    const prompts = {
+      1: "Query SQL compliance database, verify integrity hash, compile SOC-2 report",
+      2: "Scan internal IP nodes 192.168.1.1/24, flag open ports, generate threat log report",
+      3: "Draft cross-border corporate invoice, verify routing swift hashes, sign cryptographic seal"
+    };
+
+    function selectPresetPrompt(num) {
+      if (sandboxExecuting) return;
+      sandboxInput.value = prompts[num];
+    }
+
+    function startSandboxWorkflow() {
+      if (sandboxExecuting) return;
+      
+      const userText = sandboxInput.value.trim();
+      if (!userText) {
+        alert("Please enter or select a mission command first.");
+        return;
+      }
+
+      sandboxExecuting = true;
+      sandboxTerm.innerHTML = '';
+      elapsedLabel.innerText = "ELAPSED: Calculating...";
+
+      // Reset node styles
+      const nodes = [node1, node2, node3];
+      const icons = [icon1, icon2, icon3];
+      const statuses = [status1, status2, status3];
+
+      nodes.forEach(node => {
+        node.className = "glass-card rounded-xl p-4 border-white/5 flex flex-col items-center text-center space-y-2 relative z-10 transition-all duration-300";
+      });
+      icons.forEach(ic => {
+        ic.className = "w-8 h-8 rounded-full bg-slate-900 border border-white/10 flex items-center justify-center text-slate-400 transition-colors";
+      });
+      statuses.forEach(st => st.innerText = "STATUS: IDLE");
+
+      // Sequential logs execution pipeline
+      const startTime = performance.now();
+      
+      // Task Step 1: Query database
+      printLog('[OK] Initiating virtual sandbox workspace...', 'cyan');
+      setTimeout(() => {
+        // Highlight Node 1
+        node1.classList.add('border-brandCyan/40', 'bg-brandCyan/5', 'scale-[1.03]');
+        icon1.classList.add('border-brandCyan', 'text-brandCyan');
+        status1.innerText = "STATUS: PROCESSING...";
+        printLog('[AGENT:Query_Node] Resolving connection parameters...', 'cyan');
+        printLog(`[AGENT:Query_Node] Parsing: "${userText.substring(0, 30)}..."`, 'cyan');
+        
+        setTimeout(() => {
+          status1.innerText = "STATUS: SUCCESS";
+          icon1.classList.remove('text-brandCyan');
+          icon1.classList.add('text-emerald-400', 'border-emerald-400');
+          printLog('[AGENT:Query_Node] SQL dataset successfully compiled.', 'emerald');
+          
+          // Task Step 2: Reasoning model
+          setTimeout(() => {
+            node2.classList.add('border-brandIndigo/40', 'bg-brandIndigo/5', 'scale-[1.03]');
+            icon2.classList.add('border-brandIndigo', 'text-brandIndigo');
+            status2.innerText = "STATUS: COMPUTING...";
+            printLog('[AGENT:Reasoning_Model] Compiling decision paths via neural compiler...', 'indigo');
+            printLog('[AGENT:Reasoning_Model] Running vector indexing embeddings...', 'indigo');
+
+            setTimeout(() => {
+              status2.innerText = "STATUS: RESOLVED";
+              icon2.classList.remove('text-brandIndigo');
+              icon2.classList.add('text-emerald-400', 'border-emerald-400');
+              printLog('[AGENT:Reasoning_Model] Logic structure verification parsed correctly.', 'emerald');
+              
+              // Task Step 3: Compliance audit
+              setTimeout(() => {
+                node3.classList.add('border-brandFuchsia/40', 'bg-brandFuchsia/5', 'scale-[1.03]');
+                icon3.classList.add('border-brandFuchsia', 'text-brandFuchsia');
+                status3.innerText = "STATUS: AUDITING...";
+                printLog('[AGENT:Compliance_Check] Auditing workspace context output...', 'fuchsia');
+                printLog('[AGENT:Compliance_Check] Validating sandbox output restrictions...', 'fuchsia');
+
+                setTimeout(() => {
+                  status3.innerText = "STATUS: ENCRYPTED";
+                  icon3.classList.remove('text-brandFuchsia');
+                  icon3.classList.add('text-emerald-400', 'border-emerald-400');
+                  printLog('[AGENT:Compliance_Check] Cryptographic signature generated.', 'emerald');
+                  printLog('[SYSTEM] All pipelines resolved. Egress flow validated.', 'cyan');
+                  
+                  const elapsedVal = ((performance.now() - startTime) / 1000).toFixed(2);
+                  elapsedLabel.innerText = `ELAPSED: ${elapsedVal}s (OPTIMAL)`;
+                  sandboxExecuting = false;
+
+                }, 1200);
+
+              }, 400);
+
+            }, 1500);
+
+          }, 400);
+
+        }, 1100);
+
+      }, 300);
+    }
+
+    function printLog(text, colorClass) {
+      const colorMap = {
+        cyan: 'text-brandCyan',
+        indigo: 'text-brandIndigo',
+        fuchsia: 'text-brandFuchsia',
+        emerald: 'text-emerald-400',
+      };
+      const textStyle = colorMap[colorClass] || 'text-slate-400';
+      const logDiv = document.createElement('div');
+      logDiv.innerHTML = `<span class="text-slate-600 font-mono">${new Date().toLocaleTimeString()}</span> <span class="${textStyle}">${text}</span>`;
+      sandboxTerm.appendChild(logDiv);
+      sandboxTerm.scrollTop = sandboxTerm.scrollHeight;
+    }
+
+
+    // ---------------- NEWSLETTER EMAIL SIGNUP SUBMIT ----------------
+    function handleNewsletterSubmit(event) {
+      event.preventDefault();
+      const emailVal = document.getElementById('newsletter-email').value;
+      if (emailVal) {
+        document.getElementById('newsletter-success').classList.remove('hidden');
+        document.getElementById('newsletter-email').value = '';
+        setTimeout(() => {
+          document.getElementById('newsletter-success').classList.add('hidden');
+        }, 4000);
+      }
+    }
+  </script>
+</body>
+</html>
